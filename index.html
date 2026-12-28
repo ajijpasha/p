@@ -1,30 +1,81 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Funny Dino Game</title>
+
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       background: #f5f5f5;
       text-align: center;
       font-family: Arial, sans-serif;
     }
+
+    h2 {
+      margin-top: 20px;
+    }
+
     canvas {
       display: block;
       margin: 20px auto;
       background: white;
       border-bottom: 3px solid #555;
       max-width: 95%;
+      height: auto;
+    }
+
+    /* নিচের হলুদ ও কালো ব্যানার */
+    .bottom-banner {
+      display: flex;
+      width: 100%;
+      min-height: 150px;
+      margin-top: 25px;
+      overflow: hidden;
+    }
+
+    .yellow-side,
+    .black-side {
+      width: 50%;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: clamp(22px, 5vw, 48px);
+      font-weight: 900;
+      text-align: center;
+      overflow-wrap: anywhere;
+      padding: 10px;
+    }
+
+    .yellow-side {
+      background: #ffcc00;
+    }
+
+    .black-side {
+      background: #000000;
     }
   </style>
 </head>
+
 <body>
+
   <h2>Funny Dino Game</h2>
   <p>Jump করতে Space বা ↑ চাপো</p>
+
   <canvas id="game" width="800" height="250"></canvas>
+
+  <div class="bottom-banner">
+    <div class="yellow-side">বুকাচুদা</div>
+    <div class="black-side">মাশরাফি</div>
+  </div>
 
   <script>
     const canvas = document.getElementById("game");
@@ -33,9 +84,22 @@
     const playerImg = new Image();
     playerImg.src = "funny.png";
 
-    const dino = { x: 60, y: 180, vy: 0, jumping: false };
+    const dino = {
+      x: 60,
+      y: 205,
+      vy: 0,
+      jumping: false
+    };
+
     const ground = 205;
-    let obstacle = { x: 800, y: 175, w: 25, h: 30 };
+
+    let obstacle = {
+      x: 800,
+      y: 175,
+      w: 25,
+      h: 30
+    };
+
     let score = 0;
     let gameOver = false;
 
@@ -57,22 +121,21 @@
 
     canvas.addEventListener("click", jump);
 
-   
-function drawDino() {
-  if (playerImg.complete && playerImg.naturalWidth > 0) {
-    ctx.drawImage(
-      playerImg,
-      dino.x,
-      dino.y - 100,
-      120,
-      120
-    );
-  } else {
-    ctx.fillStyle = "#555";
-    ctx.fillRect(dino.x, dino.y - 30, 30, 30);
-  }
-}
-
+    // চরিত্রের ছবি
+    function drawDino() {
+      if (playerImg.complete && playerImg.naturalWidth > 0) {
+        ctx.drawImage(
+          playerImg,
+          dino.x,
+          dino.y - 100,
+          120,
+          120
+        );
+      } else {
+        ctx.fillStyle = "#555";
+        ctx.fillRect(dino.x, dino.y - 30, 30, 30);
+      }
+    }
 
     function loop() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -94,6 +157,7 @@ function drawDino() {
           score++;
         }
 
+        // বাধার সঙ্গে ধাক্কা লাগলে
         if (
           dino.x + 35 > obstacle.x &&
           dino.x < obstacle.x + obstacle.w &&
@@ -105,27 +169,48 @@ function drawDino() {
 
       drawDino();
 
-     
-ctx.fillStyle = "#ff9800";
-ctx.fillRect(obstacle.x, obstacle.y, obstacle.w, obstacle.h);
+      // বাধা
+      ctx.fillStyle = "#ff9800";
+      ctx.fillRect(
+        obstacle.x,
+        obstacle.y,
+        obstacle.w,
+        obstacle.h
+      );
 
-ctx.fillStyle = "#111";
-ctx.font = "bold 18px Arial";
-ctx.textAlign = "center";
+      // বাধার উপরের লেখা
+      ctx.fillStyle = "#111";
+      ctx.font = "bold 18px Arial";
+      ctx.textAlign = "center";
 
-ctx.fillText(
-  "মাশরাফি আসুদা",
-  obstacle.x + obstacle.w / 2,
-  obstacle.y - 10
-);
+      ctx.fillText(
+        "মাশরাফি আসুদা",
+        obstacle.x + obstacle.w / 2,
+        obstacle.y - 10
+      );
 
+      // স্কোর
       ctx.fillStyle = "#222";
       ctx.font = "20px Arial";
+      ctx.textAlign = "center";
       ctx.fillText("Score: " + score, 680, 30);
 
+      // গেম শেষ
       if (gameOver) {
-        ctx.font = "28px Arial";
-        ctx.fillText("Game Over! Press Space to restart", 170, 100);
+        ctx.fillStyle = "#222";
+        ctx.font = "bold 24px Arial";
+        ctx.fillText(
+          "Game Over!",
+          canvas.width / 2,
+          100
+        );
+
+        ctx.font = "16px Arial";
+        ctx.fillText(
+          "Restart করতে Space চাপো",
+          canvas.width / 2,
+          135
+        );
       }
 
       requestAnimationFrame(loop);
@@ -133,6 +218,6 @@ ctx.fillText(
 
     loop();
   </script>
+
 </body>
 </html>
-
